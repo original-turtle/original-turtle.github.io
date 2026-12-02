@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Анкета</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script src="scripts/index.js" defer></script>
+  </head>
+  <body class="page">
+    <main class="page__main">
+      <section class="survey">
+        <header class="survey__header">
+          <h1 class="survey__title">Анкета</h1>
+          <p class="survey__description">
+            Расскажите о себе и о том, что хотели бы увидеть на нашем сайте.
+          </p>
+        </header>
+        <form class="form" id="survey-form">
+          <section class="form__section">
+            <fieldset class="form__group">
+              <legend class="form__legend">Как вас зовут?</legend>
+              <div class="form__grid">
+                <div class="field">
+                  <input
+                    class="field__control"
+                    id="last-name"
+                    name="lastName"
+                    type="text"
+                    placeholder=" "
+                    required
+                  />
+                  <label
+                    class="field__label field__label--required"
+                    for="last-name"
+                    >Фамилия</label
+                  >
+                </div>
+                <div class="field">
+                  <input
+                    class="field__control"
+                    id="first-name"
+                    name="firstName"
+                    type="text"
+                    placeholder=" "
+                    required
+                  />
+                  <label
+                    class="field__label field__label--required"
+                    for="first-name"
+                    >Имя</label
+                  >
+                </div>
+                <div class="field">
+                  <input
+                    class="field__control"
+                    id="middle-name"
+                    name="middleName"
+                    type="text"
+                    placeholder=" "
+                  />
+                  <label class="field__label" for="middle-name">Отчество</label>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form__section">
+            <fieldset class="form__group">
+              <legend class="form__legend">Образование</legend>
+              <div class="form__choices">
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="education"
+                    type="radio"
+                    value="Высшее"
+                    checked
+                  />
+                  <span class="choice__text">Высшее</span>
+                </label>
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="education"
+                    type="radio"
+                    value="Неоконченное высшее"
+                  />
+                  <span class="choice__text">Неоконченное высшее</span>
+                </label>
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="education"
+                    type="radio"
+                    value="Среднее"
+                  />
+                  <span class="choice__text">Среднее</span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form__section">
+            <fieldset class="form__group">
+              <legend class="form__legend">
+                Какие из сервисов Интернета вы используете наиболее часто?
+              </legend>
+              <div class="form__choices">
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="services"
+                    type="checkbox"
+                    value="WWW"
+                  />
+                  <span class="choice__text">WWW</span>
+                </label>
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="services"
+                    type="checkbox"
+                    value="e-mail"
+                  />
+                  <span class="choice__text">E-mail</span>
+                </label>
+                <label class="choice">
+                  <input
+                    class="choice__input"
+                    name="services"
+                    type="checkbox"
+                    value="FTP"
+                  />
+                  <span class="choice__text">FTP</span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form__section">
+            <fieldset class="form__group">
+              <legend class="form__legend">
+                Какой из браузеров вы предпочитаете?
+              </legend>
+              <div class="field">
+                <select
+                  class="field__control field__control--select"
+                  id="browser"
+                  name="browser"
+                >
+                  <option value="Internet Explorer" selected>
+                    Internet Explorer
+                  </option>
+                  <option value="Netscape Navigator">Netscape Navigator</option>
+                  <option value="Opera">Opera</option>
+                  <option value="Neo Planet">Neo Planet</option>
+                </select>
+                <label class="field__label field__label--raised" for="browser">
+                  Браузер
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form__section">
+            <fieldset class="form__group">
+              <legend class="form__legend">
+                Какую ещё информацию вы хотели бы видеть на нашем сайте?
+              </legend>
+              <div class="field">
+                <textarea
+                  class="field__control field__control--textarea"
+                  id="wishes"
+                  name="wishes"
+                  rows="4"
+                  placeholder=" "
+                ></textarea>
+                <label class="field__label" for="wishes">Ваш ответ</label>
+              </div>
+            </fieldset>
+          </section>
+          <div class="form__actions">
+            <button class="button button--primary" type="submit">
+              Отправить
+            </button>
+            <button class="button button--secondary" type="reset">
+              Очистить
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <div class="toast" id="toast">
+      <span class="toast__icon"></span>
+      <div class="toast__content">
+        <p class="toast__title">Запрос отправлен</p>
+        <p class="toast__text">
+          Проверьте появление новой записи в Google Таблице.
+        </p>
+        <a
+          class="toast__link"
+          id="toast-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Открыть Google Таблицу</a
+        >
+      </div>
+      <button class="toast__close" id="toast-close" type="button">
+        &times;
+      </button>
+    </div>
+  </body>
+</html>
