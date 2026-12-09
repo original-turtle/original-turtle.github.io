@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3d5873" />
     <title>Анкета</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +17,17 @@
   </head>
   <body class="page">
     <main class="page__main">
-      <section class="survey">
+      <section class="survey" aria-labelledby="survey-title">
         <header class="survey__header">
-          <h1 class="survey__title">Анкета</h1>
+          <h1 class="survey__title" id="survey-title">Анкета</h1>
           <p class="survey__description">
             Расскажите о себе и о том, что хотели бы увидеть на нашем сайте.
+            <button class="text-link" id="history-open" type="button">
+              Мои ответы
+            </button>
           </p>
         </header>
+
         <form class="form" id="survey-form">
           <section class="form__section">
             <fieldset class="form__group">
@@ -34,14 +39,17 @@
                     id="last-name"
                     name="lastName"
                     type="text"
+                    autocomplete="family-name"
+                    maxlength="60"
                     placeholder=" "
                     required
                   />
                   <label
                     class="field__label field__label--required"
                     for="last-name"
-                    >Фамилия</label
                   >
+                    Фамилия
+                  </label>
                 </div>
                 <div class="field">
                   <input
@@ -49,14 +57,17 @@
                     id="first-name"
                     name="firstName"
                     type="text"
+                    autocomplete="given-name"
+                    maxlength="60"
                     placeholder=" "
                     required
                   />
                   <label
                     class="field__label field__label--required"
                     for="first-name"
-                    >Имя</label
                   >
+                    Имя
+                  </label>
                 </div>
                 <div class="field">
                   <input
@@ -64,6 +75,8 @@
                     id="middle-name"
                     name="middleName"
                     type="text"
+                    autocomplete="additional-name"
+                    maxlength="60"
                     placeholder=" "
                   />
                   <label class="field__label" for="middle-name">Отчество</label>
@@ -71,6 +84,7 @@
               </div>
             </fieldset>
           </section>
+
           <section class="form__section">
             <fieldset class="form__group">
               <legend class="form__legend">Образование</legend>
@@ -106,6 +120,7 @@
               </div>
             </fieldset>
           </section>
+
           <section class="form__section">
             <fieldset class="form__group">
               <legend class="form__legend">
@@ -126,7 +141,7 @@
                     class="choice__input"
                     name="services"
                     type="checkbox"
-                    value="e-mail"
+                    value="E-mail"
                   />
                   <span class="choice__text">E-mail</span>
                 </label>
@@ -142,6 +157,7 @@
               </div>
             </fieldset>
           </section>
+
           <section class="form__section">
             <fieldset class="form__group">
               <legend class="form__legend">
@@ -160,12 +176,13 @@
                   <option value="Opera">Opera</option>
                   <option value="Neo Planet">Neo Planet</option>
                 </select>
-                <label class="field__label field__label--raised" for="browser">
-                  Браузер
-                </label>
+                <label class="field__label field__label--raised" for="browser"
+                  >Браузер</label
+                >
               </div>
             </fieldset>
           </section>
+
           <section class="form__section">
             <fieldset class="form__group">
               <legend class="form__legend">
@@ -177,12 +194,14 @@
                   id="wishes"
                   name="wishes"
                   rows="4"
+                  maxlength="1000"
                   placeholder=" "
                 ></textarea>
                 <label class="field__label" for="wishes">Ваш ответ</label>
               </div>
             </fieldset>
           </section>
+
           <div class="form__actions">
             <button class="button button--primary" type="submit">
               Отправить
@@ -194,25 +213,57 @@
         </form>
       </section>
     </main>
-    <div class="toast" id="toast">
-      <span class="toast__icon"></span>
-      <div class="toast__content">
-        <p class="toast__title">Запрос отправлен</p>
-        <p class="toast__text">
-          Проверьте появление новой записи в Google Таблице.
-        </p>
-        <a
-          class="toast__link"
-          id="toast-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Открыть Google Таблицу</a
+
+    <dialog class="history" id="history" aria-labelledby="history-title">
+      <header class="history__header">
+        <h2 class="history__title" id="history-title">Мои ответы</h2>
+        <button
+          class="history__close"
+          id="history-close"
+          type="button"
+          aria-label="Закрыть"
         >
+          &times;
+        </button>
+      </header>
+      <div class="history__body">
+        <p class="history__empty" id="history-empty">
+          Вы пока не отправляли анкету. Отправленные вами ответы появятся здесь.
+        </p>
+        <ol class="history__list" id="history-list"></ol>
       </div>
-      <button class="toast__close" id="toast-close" type="button">
-        &times;
-      </button>
+    </dialog>
+
+    <template id="history-item">
+      <li class="history__item">
+        <div class="history__item-head">
+          <h3 class="history__name"></h3>
+          <time class="history__date"></time>
+        </div>
+        <dl class="history__details">
+          <div class="history__row">
+            <dt class="history__term">Образование</dt>
+            <dd class="history__value" data-field="education"></dd>
+          </div>
+          <div class="history__row">
+            <dt class="history__term">Сервисы</dt>
+            <dd class="history__value" data-field="services"></dd>
+          </div>
+          <div class="history__row">
+            <dt class="history__term">Браузер</dt>
+            <dd class="history__value" data-field="browser"></dd>
+          </div>
+          <div class="history__row">
+            <dt class="history__term">Пожелания</dt>
+            <dd class="history__value" data-field="wishes"></dd>
+          </div>
+        </dl>
+      </li>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <p class="toast__title" id="toast-title"></p>
+      <p class="toast__text" id="toast-text"></p>
     </div>
   </body>
 </html>
